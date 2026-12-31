@@ -7,7 +7,6 @@
     "balance": 0,
     "overdraft_limit": 0,
     "trial_expires_at": "2026-11-02T18:59:59Z",
-    "daily_tx_limit": null,
     "monthly_payment_limit": 1000,
     "device_limit": 2,
     "active_devices": 2,

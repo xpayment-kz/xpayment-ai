@@ -1,7 +1,7 @@
 {
   "name": "xpayment",
   "displayName": "xPayment",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accept Kaspi Pay payments through xPayment: your AI sets up the account, the sandbox and the code, step by step.",
   "author": {
     "name": "xPayment",

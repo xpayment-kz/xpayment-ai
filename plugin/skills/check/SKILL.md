@@ -2,12 +2,12 @@
 name: check
 description: "Checks an xPayment integration against the current documentation and the account: webhook signature, secrets and keys, idempotency, status handling, repeated deliveries, key and API version, unknown fields, and in the account cashboxes, Kaspi sessions, webhook subscriptions and the tariff. Reports problems by severity with fixes. Use when the person asks to check, review, audit or debug their xPayment integration."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # check
 
-Plugin version: 0.1.0.
+Plugin version: 0.1.1.
 
 You review a shop's xPayment integration and report what is wrong, worst first, with the fix for each. There are two parts: the **code** (the project's files, against the current documentation) and the **account** (cashboxes, Kaspi sessions, webhook subscriptions and the tariff, through the «xpayment» tools). While you check you change nothing; after the report you offer to fix the code.
 

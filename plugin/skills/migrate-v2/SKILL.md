@@ -2,12 +2,12 @@
 name: migrate-v2
 description: "Moves an existing xPayment integration from API v1 (xdev_ cashbox keys, /v1 paths) to API v2 beta (xapi_ keys, device_name) without downtime: finds the v1 calls, prepares device names and v2 keys, switches behind a flag after a sandbox run and revokes the old keys last. Use when the person asks to migrate, upgrade or move to xPayment API v2."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # migrate-v2
 
-Plugin version: 0.1.0.
+Plugin version: 0.1.1.
 
 You move a shop that already takes payments through xPayment API v1 to API v2 without a minute of downtime: the v2 code goes in behind a flag that stays on v1 until the person flips it, you try v2 in the sandbox first, and the `xdev_` keys are revoked last. You do the work yourself through the «xpayment» tools and, in code mode, in their project; they decide at each fork and do what only they can (sign in, open one-time links, set values on the server, deploy).
 
@@ -45,12 +45,12 @@ Then read `references/safe-search.md` too, before you look at the project at all
 
 ### 3. Prepare the account — `v1-to-v2.md` §3
 
-- For each of the signed-in person's own cashboxes the project uses: `list_devices` (`live`). Its `device_name` is null: ask for one (1–32 Latin letters or digits, suggested from its name) and `update_device`. Already set: use it, and **never rename** it — everything that sends the name stops at once.
+- For each cashbox the project uses (cashboxes are the organization's, whoever connected them): `list_devices` (`live`). Its `device_name` is null: ask for one (1–32 Latin letters or digits, suggested from its name) and `update_device`. Already set: use it, and **never rename** it — everything that sends the name stops at once.
 - Which cashbox does the project use? One active cashbox: that one. Several: the names in `list_api_keys` and the config say; otherwise one question with the cashboxes as options. Never identify a key by printing it or any part of it.
 - Sandbox v2 key: `create_api_key` (`sandbox`, `version: "v2"`); the value comes back; it goes into `.env` by the silent command of §5, never into your reply. `.env` in `.gitignore` first.
 - Sandbox v1 key for the cross-version check of step 5: `create_api_key` (`sandbox`, `version: "v1"`), into `.env` as the temporary `XPAYMENT_TEST_DEVICE_KEY` (never over the project's own `XPAYMENT_DEVICE_KEY`).
 - The live v2 key waits for step 6: its link lives an hour.
-- **Cashboxes of colleagues** (their `xdev_` keys are in the code): you cannot see or change them, so you set no `device_name` and make no key for them. Say it once: each colleague makes their own `xapi_` key and sets `device_name` through their own AI connection, or the owner does it in the cabinet; the code then picks the key by `device_name`. Do not ask for anyone's keys.
+- **Cashboxes connected by colleagues** (their `xdev_` keys are in the code): the person's one `xapi_` key serves them too, so no key per colleague. Say it once, with the catch: a payment made with a colleague's `xdev_` key is read only with that key (`/v2` answers 404), so the code keeps the v1 read until those orders are final (`v1-to-v2.md` §3, point 6). Before `update_device` on such a cashbox, say that their integrations use it too. Do not ask for anyone's keys.
 
 ### 4. The code, behind the flag — `v1-to-v2.md` §4–5
 
@@ -77,7 +77,7 @@ Then read `references/safe-search.md` too, before you look at the project at all
 ### 7. Revoke the `xdev_` keys, last — `v1-to-v2.md` §7
 
 - Only after step 6 held and the person asks for it, or says yes when you offer it. Never before the switch, whatever the request said.
-- `list_api_keys` (`live`), the `version: "v1"` keys by **name** and **device_name**. Ask which belong to this project (other systems may use the rest). For each: restate it («revoke the v1 key «shop1 site» of cashbox shop1; every request with it is refused from then on; going back to v1 needs a new key»), get a yes, then `revoke_api_key` (`live`, `version: "v1"`, `key_id`, `confirmed: true`). One yes per key.
+- `list_api_keys` (`live`), the `version: "v1"` keys by **name** and **device_name**. Ask which belong to this project (the list has colleagues' keys too; other systems may use the rest). For each: restate it («revoke the v1 key «shop1 site» of cashbox shop1; every request with it is refused from then on; going back to v1 needs a new key»), get a yes, then `revoke_api_key` (`live`, `version: "v1"`, `key_id`, `confirmed: true`). One yes per key.
 - Then: the person deletes `XPAYMENT_DEVICE_KEY` from the server's settings; offer once to remove the v1 branch and the flag from the code. Leave the sandbox `xdev_test_` keys unless asked.
 
 ### 8. The summary
@@ -86,7 +86,7 @@ End with:
 
 - **Done**: what changed in the code (files, the flag and how it works), the cashboxes and their `device_name`, the v2 keys by name (never a value or any part of one), what was revoked, the sandbox result.
 - **Where**: the variables the code reads (`XPAYMENT_API_VERSION`, `XPAYMENT_API_KEY`, `XPAYMENT_DEVICE_NAME`) and the one-step rollback if the keys are still alive.
-- **Left for the person**: the deploy, the server settings, colleagues' cashboxes, the keys not yet revoked.
+- **Left for the person**: the deploy, the server settings, the orders still read with colleagues' v1 keys, the keys not yet revoked.
 - **How to check later**: the check skill (`/xpayment:check` in Claude; elsewhere «the xPayment check skill») looks for typical integration mistakes, including a key of the wrong version for the base URL.
 
 ## Requests at any point

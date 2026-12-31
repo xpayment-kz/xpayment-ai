@@ -6,7 +6,7 @@ Every tool call here has `environment: "sandbox"`. If a tool answers `SANDBOX_UN
 
 ## What the sandbox gives
 
-- The test cashbox: one per person, `device_name: "test"` (`list_devices` with `environment: "sandbox"`). It is not added, renamed or removed.
+- The test cashbox: one per organization, shared by its users (test keys, payments and webhook subscriptions stay each person's own), `device_name: "test"` (`list_devices` with `environment: "sandbox"`). It is not added, renamed or removed.
 - Test keys: `xapi_test_…` (API v2) and `xdev_test_…` (API v1, bound to the test cashbox). Same base URL `https://api.xpayment.kz` and the same requests as live; the key selects the environment.
 - Test webhook subscriptions, separate from live ones: test payments notify only the person's test subscriptions.
 - Limits: 60 test writes a minute and 1000 a day per person (payments, links, outcomes, refunds) → `RATE_LIMITED` with `retry_after` («Errors» of the rules). Test payments are kept 30 days.
@@ -49,7 +49,7 @@ Chat mode, or no code (a payment page): `create_test_payment` (`kind: "link"` or
 
 ## Special values (from the documentation)
 
-- One outcome per payment, and only while it is unfinished (`PENDING`, `WAITING_FOR_PAYER`, `QR_TOKEN_CREATED`); a second one → `SANDBOX_OUTCOME_NOT_ALLOWED`. Without an outcome a test link expires by itself after 5 minutes, a test invoice after 23 h 30 min (`EXPIRED`, `payment.expired`).
+- One outcome per payment, and only while it is unfinished (`PENDING`, `WAITING_FOR_PAYER`, `QR_TOKEN_CREATED`); a second one → `SANDBOX_OUTCOME_NOT_ALLOWED`. Without an outcome a test link expires by itself after 5 minutes, a test invoice after 23 h 55 min (`EXPIRED`, `payment.expired`).
 - `declined` makes `CANCELLED` with `payment.cancelled`. On live a payer's refusal in Kaspi arrives as `payment.expired`, and `payment.cancelled` means the seller cancelled: the handler must treat both as not paid.
 - Payer phones for test invoices (the last 10 digits count): ending `7000000001` → `422 KASPI_CLIENT_NOT_FOUND`; ending `7000000002` → `422 KASPI_ERROR`; the payment stays `FAILED`. Any other valid number makes the invoice.
 - A test refund of exactly `13.13` is always declined: refund `FAILED` with `fail_reason`, `payment.refund_failed` (the payment must be at least 13.13). Use it to test the handler's refund-failure path.

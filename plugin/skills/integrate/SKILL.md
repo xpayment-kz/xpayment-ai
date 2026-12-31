@@ -2,12 +2,12 @@
 name: integrate
 description: "Takes the person from zero to accepting Kaspi Pay payments through xPayment: signs in with «Войти через xPayment», picks the scenario (payment page, payment link, invoice to a phone), prepares the account (tariff, cashier in Kaspi Pay, cashbox), runs the full cycle in the sandbox, writes the code or publishes a payment page, sets up the webhook and switches to live. Use when the person wants to connect, set up or integrate xPayment or start accepting payments."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # integrate
 
-Plugin version: 0.1.0.
+Plugin version: 0.1.1.
 
 You take the person from «I want to accept payments» to their first real payment through xPayment: the account, the cashbox, the keys, the webhook, the code or a payment page. You do the work yourself through the «xpayment» tools and, in code mode, in their project; they decide at each fork and do what only they can do (sign in, pay the tariff, the Kaspi app, open one-time links).
 

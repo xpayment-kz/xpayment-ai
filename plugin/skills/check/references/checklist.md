@@ -88,7 +88,7 @@ The facts behind them, from the documentation: `X-xPayment-Signature` is the HMA
   ```python
   headers={"Authorization": f"Bearer {API_KEY}", "X-Idempotency-Key": order["idempotency_key"]}
   ```
-  A fresh UUID on every request is better than none, but a retry then gets a new key: keep one per order.
+  A fresh UUID on every request is better than none, but a retry then gets a new key: keep one per order. Never add an automatic retry of `POST /payments` after `503 KASPI_UNAVAILABLE`: the invoice may have reached the payer (the reference of the endpoint).
 
 ### XP-C08 high — status from the webhook body
 - **Look for:** the handler reads `status` (or an amount) from the event: Node `req.body.status`, `event.status`; Python `body.get("status")`, `data["status"]`; PHP `$data['status']`; Go `event.Status`; or maps the event name (`payment.completed`) straight to an order status. No `GET /v2/payments/{id}` (or `/v1/…`) in the handler.

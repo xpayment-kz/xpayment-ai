@@ -302,7 +302,7 @@
         "readOnlyHint": true,
         "title": "Account"
       },
-      "description": "Shows the account this connection works in: the organization (id, name), the signed-in person's role (owner or member), the billing (status, plan_name, balance and overdraft_limit in KZT, trial_expires_at, daily_tx_limit, monthly_payment_limit, device_limit — cashboxes included in the plan, null = unlimited — active_devices, device_capacity, extra_device_price — the price of one more cashbox; billing is null while the organization has no plan), topup_url — the cabinet page where the person tops up the balance — and sandbox_available. Read-only.",
+      "description": "Shows the account this connection works in: the organization (id, name), the signed-in person's role (owner or member), the billing (status, plan_name, balance and overdraft_limit in KZT, trial_expires_at, monthly_payment_limit, device_limit — cashboxes included in the plan, null = unlimited — active_devices, device_capacity, extra_device_price — the price of one more cashbox; billing is null while the organization has no plan), topup_url — the cabinet page where the person tops up the balance — and sandbox_available. Read-only.",
       "inputSchema": {
         "additionalProperties": false,
         "type": "object"
@@ -360,7 +360,7 @@
         "readOnlyHint": true,
         "title": "API keys"
       },
-      "description": "Lists the person's active API keys in the environment: v2 keys (version \"v2\", xapi_…, for the whole account) and the v1 keys of each cashbox (version \"v1\", xdev_…): id, version, name, key_prefix (the first characters, to recognize a key), device_id and device_name (v1 only; null for v2), created_at, last_used_at (v2 only). A key's value is shown once, when it is created, and never by this tool. environment is required: \"sandbox\" or \"live\". Read-only.",
+      "description": "Lists active API keys in the environment: the person's v2 keys (version \"v2\", xapi_…, for the whole account) and the v1 keys (version \"v1\", xdev_…) of each of the organization's cashboxes, on live whoever issued them (in the sandbox the person's own). For each: id, version, name, key_prefix (the first characters, to recognize a key), device_id and device_name (v1 only; null for v2), created_at, last_used_at (v2 only). A key's value is shown once, when it is created, and never by this tool. environment is required: \"sandbox\" or \"live\". Read-only.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -380,7 +380,7 @@
         "readOnlyHint": true,
         "title": "Cashboxes"
       },
-      "description": "Lists the person's cashboxes (Kaspi Pay cashiers) in the environment: id, name, device_name (the name the v2 API addresses a cashbox by; null when not set), is_active, session_problem_since (since when Kaspi refuses the cashbox's session; null while it works) and phone_masked (the cashier's Kaspi phone, masked). The sandbox has exactly one test cashbox, device_name \"test\". A member sees only their own cashboxes. environment is required: \"sandbox\" or \"live\". Read-only.",
+      "description": "Lists the organization's cashboxes (Kaspi Pay cashiers) in the environment: id, name, device_name (the name the v2 API addresses a cashbox by; null when not set), is_active, session_problem_since (since when Kaspi refuses the cashbox's session; null while it works) and phone_masked (the cashier's Kaspi phone, masked). The sandbox has exactly one test cashbox, device_name \"test\". Cashboxes belong to the organization: every owner and member sees all of them, whoever connected them. environment is required: \"sandbox\" or \"live\". Read-only.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {

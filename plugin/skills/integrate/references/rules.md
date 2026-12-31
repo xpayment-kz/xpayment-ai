@@ -41,7 +41,7 @@ Decide from what you have; don't ask the person which mode.
 
 ## Account
 
-The «xpayment» tools act for the person who signed in with «Войти через xPayment», within their role (owner or member) and the rights (scopes) they granted to this connection; `whoami` shows both. A member reaches only their own cashboxes and keys. A cashier cannot connect an AI.
+The «xpayment» tools act for the person who signed in with «Войти через xPayment», within their role (owner or member) and the rights (scopes) they granted to this connection; `whoami` shows both. Cashboxes belong to the organization: every owner and member sees and manages all of them, whoever connected them, and so do they with the live v1 keys (`xdev_…`) of those cashboxes. A person's v2 keys (`xapi_…`), test keys and test webhook subscriptions are their own, and a payment is read only by the person who made it: another user's key gets 404. A cashier cannot connect an AI.
 
 If the «xpayment» tools are not available, or say the person is not signed in: don't guess anything about the account. Say you cannot see it yet and how to connect; registration (by SMS) is on the same sign-in page.
 
@@ -54,7 +54,7 @@ If the «xpayment» tools are not available, or say the person is not signed in:
 | ChatGPT (desktop app) | Upload the plugin archive of the release: Plugins → Add → Upload plugin archive; then connect «xpayment» and sign in. |
 
 - A tool that answers `SCOPE_REQUIRED` names the missing right (e.g. `keys:write`): tell the person to connect again and allow that right on the consent page.
-- Cashboxes of other members are not yours to manage: each member connects their own AI, or the owner does it in the cabinet.
+- A cashbox is rarely one person's alone: before you remove it, change its `device_name` or revoke one of its v1 keys, say that colleagues and their integrations may use it.
 - Account data includes payers' phones and form fields, unmasked. Use them only for the task; never copy them into code, files or logs.
 
 ## Environment
@@ -110,9 +110,13 @@ A tool that fails answers `{"error": CODE, "message": text}`, sometimes with `re
 | `DOCS_UNAVAILABLE` | Fall back as in «Start», step 1: web tool, then `references/docs/` with its date. |
 | `DOC_SECTION_NOT_FOUND` | Use one of the closest titles in the message, or `list_doc_sections` / `search_docs`. |
 | `UNAUTHORIZED` | Not signed in: «Account». |
-| `DEVICE_NOT_FOUND`, `DEVICE_INACTIVE`, `DEVICE_ERROR` | Check `list_devices` (`device_name`, `is_active`). One active cashbox of this person: use it and say so. Several: ask which one, as one question with the cashboxes as options. None: adding one is a step of `integrate`. |
-| `DEVICE_NAME_TAKEN`, `VALIDATION_ERROR` | Fix the argument as the message says (`device_name`: 1–32 Latin letters or digits, unique). |
+| `DEVICE_NOT_FOUND`, `DEVICE_INACTIVE`, `DEVICE_ERROR` | Check `list_devices` (`device_name`, `is_active`). One active cashbox of the organization: use it and say so. Several: ask which one, as one question with the cashboxes as options. None: adding one is a step of `integrate`. |
+| `DEVICE_NAME_TAKEN`, `VALIDATION_ERROR` | Fix the argument as the message says (`device_name`: 1–32 Latin letters or digits, unique among the organization's active cashboxes). |
 | `DEVICE_LIMIT_EXCEEDED`, `EXTRA_DEVICE_OVERDRAFT`, `NO_ACTIVE_BILLING`, `INSUFFICIENT_BALANCE` | A tariff matter: `get_account`, then give the person its `topup_url`; they pay, you don't. |
+| `KASPI_PASSWORD_REQUIRED` | The phone is added in Kaspi Pay as a head (руководитель), of this or another company, so no SMS code comes. Ask for another number, added as a cashier (кассир). |
+| `KASPI_UNAVAILABLE` | Kaspi is not answering; nothing is wrong with the account or the code. Say so and try later. A live invoice may still have reached the payer («code.md», the client). |
+| `INVALID_WEBHOOK_URL` | A live webhook needs a public `https` address without credentials (the sandbox also accepts `http`). |
+| `WEBHOOK_LIMIT` | At most 20 webhook subscriptions: `list_webhooks`, offer to delete an unused one (with a yes). |
 | `API_KEY_LIMIT` | Too many active keys: `list_api_keys`, offer to revoke an unused one (with a yes). |
 | `CHALLENGE_EXPIRED`, `CHALLENGE_NOT_FOUND`, `CHALLENGE_ALREADY_USED` | The SMS code no longer works: `start_add_device` again for a new SMS. |
 | `WEBHOOK_TEST_FAILED` | The URL is unreachable or did not answer 2xx; the message says which. Fix the handler or the URL, then test again. |
