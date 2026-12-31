@@ -41,6 +41,7 @@ Without Node, the same with `python3 -c` (`re.sub` with a function as the replac
 - `Authorization: Bearer <XPAYMENT_API_KEY>`, JSON, a timeout (10 s) on every request; never log the key or the request headers.
 - Create a payment with `POST /v2/payments/link` (a link) or `POST /v2/payments` (an invoice to `payer_phone`), with `device_name`, `amount` and `merchant_order_id` = the shop's order id.
 - Send `X-Idempotency-Key` with every create request: a UUID made once per order (or per payment attempt) and kept with it, so a retry after a timeout returns the payment already made instead of a second one. The documentation defines it for `POST /payments`; it does no harm on `/payments/link`, where `merchant_order_id` also guards against duplicates.
+- **`503 KASPI_UNAVAILABLE`** (Kaspi is not answering) — handle it apart from other errors. `/payments/link`: no link was made; offer the customer to try again later. `/payments` (an invoice): the payment is stored as `FAILED`, but the invoice may have reached the payer. Never repeat it automatically: the same `X-Idempotency-Key` only returns that `FAILED` payment, and a new key can invoice the customer twice. Tell the shop to check with the customer first, then create with a new key.
 - Keep `payment_id` with the order; for a link, `qr_token` is the URL the customer opens (the order's payment URL).
 - Errors come as `{"error": CODE, "message": …}`: show the shop's own error to its customer, log the code, never the key.
 
@@ -49,7 +50,7 @@ Without Node, the same with `python3 -c` (`re.sub` with a function as the replac
 1. **Raw body.** Take the request body as bytes before any JSON parsing. xPayment signs these exact bytes; a re-serialised body never matches (spacing and key order differ).
 2. **Secret.** No secret configured → refuse (401 or 500), never accept an unsigned event.
 3. **Signature.** `X-xPayment-Signature` = HMAC-SHA256 of the raw body with the secret, lowercase hex, **no** `sha256=` prefix. Compare in constant time (`crypto.timingSafeEqual`, `hmac.compare_digest`, `hash_equals`). Missing or wrong → **401**, and nothing else happens.
-4. **Parse** the JSON: `event`, `delivery_id`, `payment_id`, `merchant_order_id` (only if it was sent at creation), `environment`. The body has no amount and no status.
+4. **Parse** the JSON: `event`, `delivery_id`, `payment_id`, `merchant_order_id` (only if it was sent at creation), `environment`. The body has no amount and no status. The test event of `test_webhook` also carries `"test": true` (header `X-xPayment-Test: 1`): it is never a payment.
 5. **Repeat?** A `delivery_id` already processed → answer 2xx at once and stop: do **not** fetch the payment again. All attempts of one delivery share its `delivery_id`. Keep processed ids in storage (a table with a unique key; a set in memory only for a demo). Mark an id processed after it was handled.
 6. **Read the payment**: `GET /v2/payments/{payment_id}` and take its `status` — after every event, never from the event's name. Map it to the order:
    - `COMPLETED` → paid;

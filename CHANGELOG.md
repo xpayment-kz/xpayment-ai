@@ -2,6 +2,26 @@
 
 All notable changes to this plugin are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-31
+
+Brings the plugin in step with xPayment as of 2026-12-31. Update it: several statements of 0.1.0 are no longer true.
+
+### Changed
+
+- Cashboxes belong to the organization: every owner and member sees and manages all of them, one `xapi_` key pays through all of them, and `device_name` is unique in the organization. `migrate-v2` no longer asks each colleague for a key of their own; it keeps the v1 read for payments made with a colleague's `xdev_` key.
+- A sandbox has one test cashbox per organization, and a test invoice expires after 23 h 55 min.
+- The documentation snapshot is of 2026-12-31 (fixed tariffs and turnover quota packages, webhook URL rules, test events, the errors of creating a payment).
+
+### Added
+
+- `503 KASPI_UNAVAILABLE`: never repeat an invoice automatically.
+- The errors `KASPI_PASSWORD_REQUIRED` (the cashier's number must not be a head of a company), `INVALID_WEBHOOK_URL`, `WEBHOOK_LIMIT`.
+- Test webhook events carry `"test": true` and `X-xPayment-Test: 1`.
+
+### Removed
+
+- The daily payment limit, which no longer exists.
+
 ## [0.1.0] - 2026-11-10
 
 First version of the plugin.

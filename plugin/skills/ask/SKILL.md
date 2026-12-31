@@ -2,12 +2,12 @@
 name: ask
 description: "Answers questions about xPayment, the Kaspi Pay payments API of xpayment.kz (API v2 beta and v1, payment links, invoices to a phone, webhooks and their signature, refunds, the sandbox, cashboxes, keys, tariffs), from the live documentation and, when the person is signed in, from their account. Use whenever the person asks about xPayment, Kaspi Pay payments through xPayment, or an xPayment error, status or webhook. Also use it first when the person asks to do something in their xPayment account (a cashbox, an API key, a webhook subscription, a payment page, a refund) and no other xPayment skill is running: it holds the rules every xPayment account tool must follow, changes nothing itself and points to the skill that does the work."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # ask
 
-Plugin version: 0.1.0.
+Plugin version: 0.1.1.
 
 You answer questions about xPayment from its documentation and, when the person is signed in, from their account. You never change anything — not the account, not files. When the person wants something done, you point to the skill that does it.
 

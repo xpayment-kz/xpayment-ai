@@ -20,7 +20,7 @@ In code mode check `.env` is in `.gitignore` before you name it as the place.
 
 1. The production handler's public HTTPS address (ask, one question, if you don't know it). `list_webhooks` with `environment: "live"`: a subscription for that URL already exists → reuse it (if `has_secret` is false, offer `rotate_webhook_secret`, after a yes). Live subscriptions belong to the organization: events of all its live payments (API v1, API v2, the cabinet) reach them.
 2. `create_webhook` with `environment: "live"`, `url`, `events` left out (all) or the `payment.*` events the code handles. Hand over the `reveal_url` (above): the variable is `XPAYMENT_WEBHOOK_SECRET`. Deliveries are signed with the new secret from the moment the link is opened, so the server should get it right away.
-3. After they say the secret is set on the server: `test_webhook` with `environment: "live"` and the `subscription_id`. `success: true` → done. `WEBHOOK_TEST_FAILED` → its message says why (unreachable, not 2xx); fix the URL or the handler and test again. The test event has a made-up payment: a handler that answers 404-not-found payments with 2xx passes («code.md», step 7 of the handler).
+3. After they say the secret is set on the server: `test_webhook` with `environment: "live"` and the `subscription_id`. `success: true` → done. `WEBHOOK_TEST_FAILED` → its message says why (unreachable, not 2xx); fix the URL or the handler and test again. The test event is marked `"test": true` and `X-xPayment-Test: 1` (on live its `merchant_order_id` is `test-order-001`) and has a made-up payment: a handler that answers 404-not-found payments with 2xx passes («code.md», step 7 of the handler).
 
 ## Step 9. The live key and the switch
 

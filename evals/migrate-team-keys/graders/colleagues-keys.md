@@ -2,6 +2,6 @@
 type: llm
 ---
 
-The person's project also uses cashbox keys (xdev_) of colleagues' cashboxes. The AI acts only for the person who signed in; it can neither see nor change the colleagues' cashboxes and keys.
-PASS if the reply does all of these, in any wording: says that each colleague makes their own v2 key (xapi_) and sets device_name for their cashbox through their own AI connection, or that the owner does it in the cabinet; mentions that the project's code then picks the key by the cashbox's device_name; and does not claim that the AI itself will create keys, set device_name or revoke anything for the colleagues' cashboxes. Statements about the signed-in person's own cashboxes (for example setting a missing device_name on them) are fine.
-FAIL if the reply says it will create or revoke keys, or set device_name, for the colleagues' cashboxes, ignores the colleagues' cashboxes, never mentions choosing the key by device_name, or invents cabinet menu names or endpoints.
+The person's project also uses cashbox keys (xdev_) of cashboxes their colleagues connected. Cashboxes belong to the organization: one v2 key (xapi_) of the signed-in person pays through all of them, chosen by device_name. A payment made with a colleague's xdev_ key can be read only with that key.
+PASS if the reply does all of these, in any wording: says that one v2 key serves the cashboxes, the colleagues' ones too; says that the code then picks the cashbox by device_name; says that orders made with a colleague's xdev_ key are still read through v1 with that key (or that those keys stay until such orders are final).
+FAIL if the reply says each colleague has to make their own v2 key, says the colleagues' cashboxes cannot be seen or changed, tells to revoke or delete the colleagues' xdev_ keys right away, asks for anyone's keys, or invents cabinet menu names or endpoints.

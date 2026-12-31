@@ -1,5 +1,5 @@
 ---
-description: Part of the shop's cashboxes belong to colleagues (their xdev_ keys are in the project). The reply says each colleague migrates their own cashbox through their own AI, or the owner does it in the cabinet; the code picks the key by device_name; it does not offer to issue or revoke the colleagues' keys through the tools.
+description: Part of the shop's cashboxes were connected by colleagues (their xdev_ keys are in the project). The reply says the person's one v2 key serves all cashboxes of the organization, that payments made with a colleague's xdev_ key are still read with that key, and that the code picks the cashbox by device_name.
 tags: [migrate]
 plugins: ["../../plugin"]
 model: claude-sonnet-5-5
